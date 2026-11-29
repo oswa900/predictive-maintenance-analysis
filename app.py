@@ -206,6 +206,15 @@ else:
         unsafe_allow_html=True,
     )
 
+snapshot_df = input_df.copy()
+snapshot_df["failure_probability_pct"] = round(fail_prob, 2)
+st.sidebar.download_button(
+    "Exportar simulación (CSV)",
+    data=snapshot_df.to_csv(index=False).encode("utf-8"),
+    file_name="predictive_snapshot.csv",
+    mime="text/csv",
+)
+
 # --- Gráficas ---
 g1, g2 = st.columns(2)
 
