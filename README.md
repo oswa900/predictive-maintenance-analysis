@@ -38,3 +38,9 @@ python src/train_model.py
 # 4. Launch interactive simulator
 python -m streamlit run app.py
 ```
+
+## Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
