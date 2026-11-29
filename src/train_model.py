@@ -7,6 +7,7 @@ gráficas de diagnóstico en reports/figures/.
 import logging
 import math
 from pathlib import Path
+import joblib
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -113,6 +114,10 @@ def main() -> None:
     print(f"ROC-AUC Score: {roc_auc_score(y_test, y_prob):.4f}")
 
     save_plots(df_raw, y_test, y_pred, list(X.columns), model.feature_importances_)
+    model_path = BASE_DIR / "models" / "rf_predictive_model.joblib"
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, model_path)
+    print(f"Modelo guardado en: {model_path}")
     print(f"Gráficas guardadas en: {FIG_DIR}")
 
 
