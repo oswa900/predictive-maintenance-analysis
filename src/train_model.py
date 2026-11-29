@@ -4,8 +4,12 @@ Entrena un Random Forest Classifier para predecir fallas de maquinaria y genera
 gráficas de diagnóstico en reports/figures/.
 """
 
+import logging
 import math
 from pathlib import Path
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger(__name__)
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
