@@ -1,5 +1,7 @@
 # Industrial Predictive Maintenance Analysis
 
+[![CI](https://github.com/oswa900/predictive-maintenance-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/oswa900/predictive-maintenance-analysis/actions/workflows/ci.yml)
+
 Machine learning pipeline to predict unplanned industrial machine failures from sensor telemetry (**Industry 4.0 / Smart Manufacturing**).
 
 ## Business Problem
